@@ -1,14 +1,23 @@
 import React from 'react';
-import nextId from 'react-id-generator';
 
-const TrackList = ({ tracks }) => {
+interface Track {
+  songTitle: string;
+  songArtist: string;
+  songDuration: string;
+  songUrl?: string;
+}
+
+interface TrackListProps {
+  tracks: Track[];
+}
+
+const TrackList: React.FC<TrackListProps> = ({ tracks }) => {
   return (
     <div className="track-list">
       <ol>
-        {tracks.map((track) => {
-          const id = nextId('track-');
+        {tracks.map((track, index) => {
           return (
-            <li key={id}>
+            <li key={`track-${index}`}>
               <span className="song-title">{track.songTitle}</span> /{' '}
               <span className="song-artist">{track.songArtist}</span>{' '}
               <span className="song-duration">[{track.songDuration}]</span>

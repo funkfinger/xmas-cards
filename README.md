@@ -1,95 +1,43 @@
-# XMAS Albums
+# Astro Starter Kit: Minimal
 
-## exporting the playlist
-
-try this [https://exportify.net/#playlists](https://exportify.net/#playlists)
-
-might need to do a `nvm use node` in order to use the correct node version - depending on what computer you're at...
-
-### Amplify issue-
-
-React requires later version of Node - see [https://stackoverflow.com/a/70601277/2642232](https://stackoverflow.com/a/70601277/2642232)
-
-#### ALSO!!!
-
-#### Build settings:
-
-```
-version: 1
-frontend:
-  phases:
-    preBuild:
-      commands:
-        - npm install
-    build:
-      commands:
-        - npm run build
-  artifacts:
-    baseDirectory: public
-    files:
-      - '**/*'
-  cache:
-    paths:
-      - node_modules/**/*
+```sh
+npm create astro@latest -- --template minimal
 ```
 
-and used a custom build image: `public.ecr.aws/upline/amplify-build-images/node:latest`
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-https://stackoverflow.com/questions/68030737/gatsby-image-not-showing-when-hosted-in-aws-amplify-but-ok-on-local-development
+## 🚀 Project Structure
 
----
+Inside of your Astro project, you'll see the following folders and files:
 
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby minimal starter
-</h1>
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
 
-## 🚀 Quick start
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
 
-1.  **Create a Gatsby site.**
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
 
-    Use the Gatsby CLI to create a new site, specifying the minimal starter.
+Any static assets, like images, can be placed in the `public/` directory.
 
-    ```shell
-    # create a new Gatsby site using the minimal starter
-    npm init gatsby
-    ```
+## 🧞 Commands
 
-2.  **Start developing.**
+All commands are run from the root of the project, from a terminal:
 
-    Navigate into your new site’s directory and start it up.
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+## 👀 Want to learn more?
 
-3.  **Open the code and start customizing!**
-
-    Your site is now running at http://localhost:8000!
-
-    Edit `src/pages/index.js` to see your site update in real-time!
-
-4.  **Learn more**
-
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-## 🚀 Quick start (Gatsby Cloud)
-
-Deploy this starter with one click on [Gatsby Cloud](https://www.gatsbyjs.com/cloud/):
-
-[<img src="https://www.gatsbyjs.com/deploynow.svg" alt="Deploy to Gatsby Cloud">](https://www.gatsbyjs.com/dashboard/deploynow?url=https://github.com/gatsbyjs/gatsby-starter-minimal)
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

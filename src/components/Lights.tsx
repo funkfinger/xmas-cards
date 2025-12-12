@@ -2,7 +2,7 @@ import React from 'react';
 
 const Lights = () => {
   return (
-    <ul class="lightrope">
+    <ul className="lightrope">
       <li></li>
       <li></li>
       <li></li>

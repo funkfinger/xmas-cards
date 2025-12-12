@@ -1,49 +1,53 @@
 import React from 'react';
-import { GatsbyImage, getImage } from 'gatsby-plugin-image';
 
-const Album = ({ album, size, clickAction, albumImage }) => {
-  const coverSize = size ? size : 250;
+interface AlbumData {
+  yearId: number;
+  albumTitle: string;
+  albumImage: string;
+  onSpotify?: string;
+  onAmazon?: string;
+  songs: any[];
+}
+
+interface AlbumProps {
+  album: AlbumData;
+  size?: number;
+  clickAction?: (album: AlbumData) => void;
+}
+
+const Album: React.FC<AlbumProps> = ({ album, size, clickAction }) => {
+  const coverSize = size || 250;
+  
   const spotifyLink = album.onSpotify ? (
     <a href={album.onSpotify} target="_blank" rel="noreferrer">
       <img
-        src="../../images/spotify.png"
+        src="/images/spotify.png"
         alt="stream on Spotify"
         title="stream on Spotify"
         className="link-logo"
       />
     </a>
-  ) : (
-    <div></div>
-  );
+  ) : null;
 
   const amazonLink = album.onAmazon ? (
     <a href={album.onAmazon} target="_blank" rel="noreferrer">
       <img
-        src="../../images/amazon-music.png"
+        src="/images/amazon-music.png"
         alt="stream on Amazon"
         title="stream on Amazon"
         className="link-logo"
       />
     </a>
-  ) : (
-    <div></div>
-  );
+  ) : null;
 
-  const image = albumImage ? (
-    <div style={{ width: '100%' }}>
-      <GatsbyImage
-        image={getImage(albumImage)}
-        className="album-cover-art"
-        alt={album.albumTitle}
-        title={album.albumTitle}
-        fit="scale-down"
-      />
-    </div>
-  ) : (
+  // Use the albumImage path from the data
+  const imagePath = album.albumImage;
+
+  const image = (
     <img
       alt={album.albumTitle}
       title={album.albumTitle}
-      src={`../../images/${album.id}/${album.albumImage.match(/\d{4}\/(.*)/)[1]}`}
+      src={imagePath}
       width={coverSize}
       height={coverSize}
       className="album-cover-art"
@@ -59,7 +63,7 @@ const Album = ({ album, size, clickAction, albumImage }) => {
   );
 
   return (
-    <div key={`album-${album.id}`} className="album">
+    <div key={`album-${album.yearId}`} className="album">
       {imageLink}
       <h2 className="album-title">
         {album.albumTitle}

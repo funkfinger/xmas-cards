@@ -1,0 +1,57 @@
+---
+import Lights from '../components/Lights';
+import AlbumGallery from '../components/AlbumGallery';
+import '../styles/styles.scss';
+
+// Import the albums data
+import albumsData from '../data/albums.json';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/tree.png" />
+    <title>Carrie, Jay & Wilson's MERRY MERRY XMAS</title>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>
+          <small>Carrie, Jay &amp; Wilson's</small> MERRY MERRY XMAS
+        </h1>
+        <a
+          href="https://open.spotify.com/playlist/7gHCWiuQwjU8dgDA6tIQby?si=lb1_BWdRQm6lLYDMpP4olQ"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <div class="stream-link">
+            <div class="stream-link-icon stream-link-item">
+              <img
+                src="/images/spotify-white.png"
+                alt="stream on Spotify"
+                title="stream on Spotify"
+                class="link-logo"
+              />
+            </div>
+            <div class="stream-link-text stream-link-item">stream them all!</div>
+          </div>
+        </a>
+        <Lights />
+      </header>
+
+      <AlbumGallery albums={albumsData} client:load />
+
+      <footer>
+        <p>
+          All media on this website is for sampling and promotional purposes and we encourage you
+          to purchase the albums of any song you hear and like. If you have rights to any of the
+          media here (or represent those who do) and feel that we have not used your media in the
+          way it was intended, please contact us (xmas [at] irk dot com) and we'll remove it.
+          Happy holidays!
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
