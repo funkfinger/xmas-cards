@@ -1,5 +1,166 @@
 [
   {
+    "yearId": 2025,
+    "albumImage": "images/2025/cover.jpg",
+    "albumTitle": "#28: Merry Cryptid 2",
+    "albumDownloadUrl": "",
+    "onSpotify": "",
+    "onAmazon": "",
+    "onAppleMusic": "https://music.apple.com/us/playlist/xmas-2025-merry-cryptid-2/pl.u-6RmmIRmD1",
+    "songs": [
+      {
+        "songTitle": "Have Yourself A Merry Little Christmas",
+        "songArtist": "Diane Keaton",
+        "songDuration": "2:37",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Christmas EveL",
+        "songArtist": "Stray Kids",
+        "songDuration": "2:58",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "I'll Be Your Santa Baby",
+        "songArtist": "Rufus Thomas",
+        "songDuration": "3:34",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "A Christmas Carol",
+        "songArtist": "Tom Lehrer",
+        "songDuration": "1:44",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "My Favorite Things",
+        "songArtist": "ELIO",
+        "songDuration": "3:51",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Hey Guys! It's Christmas Time!",
+        "songArtist": "Sufjan Stevens",
+        "songDuration": "4:41",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "I Know What You Want for Christmas (Remastered)",
+        "songArtist": "Kay Martin & Her Body Guards",
+        "songDuration": "3:10",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "White Winter Hymnal",
+        "songArtist": "spill tab",
+        "songDuration": "2:18",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Perfect Holiday",
+        "songArtist": "Fitz and The Tantrums",
+        "songDuration": "3:56",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Auld Lang Syne",
+        "songArtist": "Haley Blais",
+        "songDuration": "3:12",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Too Fat For the Chimney",
+        "songArtist": "Pat McMinn & The Crombie Murdoch Trio",
+        "songDuration": "2:17",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Feliz Navidad",
+        "songArtist": "Los Lonely Boys",
+        "songDuration": "2:27",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Merry Christmas, Please Don't Call",
+        "songArtist": "Bleachers",
+        "songDuration": "3:22",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Mele Kalikimaka (Merry Christmas) [Bonus]",
+        "songArtist": "jschlatt",
+        "songDuration": "2:51",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Hot in December",
+        "songArtist": "Kylie Minogue",
+        "songDuration": "3:12",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Soul Santa",
+        "songArtist": "Brook Benton",
+        "songDuration": "3:22",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Santa Claus Ain't a Hippie",
+        "songArtist": "Charlie Stewart",
+        "songDuration": "2:45",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Love to Keep Me Warm",
+        "songArtist": "Laufey & dodie",
+        "songDuration": "2:38",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Christmas Boogie",
+        "songArtist": "Sugar Chile Robinson",
+        "songDuration": "2:16",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Let It Snow! Let It Snow! Let It Snow!",
+        "songArtist": "Lainey Wilson & Bing Crosby",
+        "songDuration": "2:23",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Gingerbread House",
+        "songArtist": "Toby Fox",
+        "songDuration": "1:27",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Christmas Love",
+        "songArtist": "Stray Kids",
+        "songDuration": "3:06",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Xmas Kiss (feat. Jarvis Cocker)",
+        "songArtist": "Chilly Gonzales",
+        "songDuration": "3:01",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "The Christmas Song (Chestnuts Roasting On An Open Fire)",
+        "songArtist": "Roberta Flack",
+        "songDuration": "3:53",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "The Man With All the Toys",
+        "songArtist": "The Beach Boys",
+        "songDuration": "1:33",
+        "songUrl": ""
+      }
+    ]
+  },
+  {
     "yearId": 2024,
     "albumImage": "images/2024/cover.jpg",
     "albumTitle": "#27: Wherefore Art Thou, PRESENTS?",

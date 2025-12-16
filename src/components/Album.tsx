@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface AlbumData {
   yearId: number;
@@ -6,6 +6,7 @@ interface AlbumData {
   albumImage: string;
   onSpotify?: string;
   onAmazon?: string;
+  onAppleMusic?: string;
   songs: any[];
 }
 
@@ -17,7 +18,7 @@ interface AlbumProps {
 
 const Album: React.FC<AlbumProps> = ({ album, size, clickAction }) => {
   const coverSize = size || 250;
-  
+
   const spotifyLink = album.onSpotify ? (
     <a href={album.onSpotify} target="_blank" rel="noreferrer">
       <img
@@ -40,6 +41,17 @@ const Album: React.FC<AlbumProps> = ({ album, size, clickAction }) => {
     </a>
   ) : null;
 
+  const appleMusicLink = album.onAppleMusic ? (
+    <a href={album.onAppleMusic} target="_blank" rel="noreferrer">
+      <img
+        src="/images/apple-music.png"
+        alt="stream on Apple Music"
+        title="stream on Apple Music"
+        className="link-logo"
+      />
+    </a>
+  ) : null;
+
   // Use the albumImage path from the data
   const imagePath = album.albumImage;
 
@@ -55,7 +67,10 @@ const Album: React.FC<AlbumProps> = ({ album, size, clickAction }) => {
   );
 
   const imageLink = clickAction ? (
-    <button onClick={() => clickAction(album)} className={`no-style w-${coverSize}`}>
+    <button
+      onClick={() => clickAction(album)}
+      className={`no-style w-${coverSize}`}
+    >
       {image}
     </button>
   ) : (
@@ -68,7 +83,7 @@ const Album: React.FC<AlbumProps> = ({ album, size, clickAction }) => {
       <h2 className="album-title">
         {album.albumTitle}
         <div className="links">
-          {spotifyLink} {amazonLink}
+          {spotifyLink} {amazonLink} {appleMusicLink}
         </div>
       </h2>
     </div>

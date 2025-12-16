@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import Album from './Album';
-import TrackList from './TrackList';
+import React, { useState } from "react";
+import Album from "./Album";
+import TrackList from "./TrackList";
 
 interface AlbumData {
   yearId: number;
@@ -9,6 +9,7 @@ interface AlbumData {
   albumDownloadUrl?: string;
   onSpotify?: string;
   onAmazon?: string;
+  onAppleMusic?: string;
   songs: {
     songTitle: string;
     songArtist: string;
@@ -60,7 +61,7 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
         </div>
       </main>
 
-      <div className={showModal ? 'show-modal' : 'hide-modal'}>
+      <div className={showModal ? "show-modal" : "hide-modal"}>
         <div className="album-modal">
           <button
             onClick={() => {
@@ -69,10 +70,7 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
           >
             close
           </button>
-          <Album
-            album={currentModalAlbum}
-            size={350}
-          />
+          <Album album={currentModalAlbum} size={350} />
           <TrackList tracks={currentModalAlbum.songs} />
         </div>
       </div>
