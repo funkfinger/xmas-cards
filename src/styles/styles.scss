@@ -709,6 +709,9 @@ a {
   width: min(1040px, calc(100% - 32px));
   max-width: none;
   max-height: calc(100% - 32px);
+  // Pinned to the top (not centred) so the year arrows stay put whatever
+  // the album's height.
+  margin: 16px auto auto;
   padding: 0;
   border: 0;
   border-radius: 22px;
@@ -785,11 +788,13 @@ a {
     @media (min-width: 900px) {
       flex: 0 0 400px;
     }
+    // Phones: start below the close button so the year arrows never sit under it.
     @media (max-width: 600px) {
-      padding: 48px 22px 24px;
+      padding: 88px 22px 24px;
     }
     .polaroid {
       max-width: 340px;
+      margin-top: 8px;
     }
     .script {
       margin-top: 8px;
@@ -799,7 +804,9 @@ a {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 6px;
+    &:empty {
+      display: none;
+    }
     .btn {
       width: 100%;
     }
@@ -808,7 +815,6 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 8px;
     font-family: $display;
     font-weight: 900;
     font-size: 22px;

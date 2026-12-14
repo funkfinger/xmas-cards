@@ -66,8 +66,12 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
     return () => document.removeEventListener("click", onClick);
   }, [albums, open]);
 
-  // A different album (or closing the dialog) always starts un-zoomed.
-  useEffect(() => setZoomed(false), [openIndex]);
+  // A different album (or closing the dialog) always starts un-zoomed and
+  // scrolled to the top, so the year arrows stay in the same place.
+  useEffect(() => {
+    setZoomed(false);
+    if (dialogRef.current) dialogRef.current.scrollTop = 0;
+  }, [openIndex]);
 
   const zoomIn = () => {
     setZoomed(true);
@@ -181,25 +185,6 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
             </button>
 
             <div className="liner__side">
-              <button
-                ref={coverBtnRef}
-                type="button"
-                className="polaroid polaroid--tilt polaroid--zoomable"
-                onClick={zoomIn}
-                aria-label={`Enlarge ${shortTitle(album)} cover art`}
-              >
-                <img src={coverOf(album)} alt="" className="polaroid__img" />
-              </button>
-              <p className="script script--gold">Vol. {volumeOf(album)} · Christmas {album.yearId}</p>
-              <h2 id="liner-title" className="display display--md">{shortTitle(album)}</h2>
-              <div className="liner__links">
-                {streamLinksOf(album).map((l, i) => (
-                  <a key={l.label} className={`btn ${i === 0 ? "btn--gold" : "btn--ghost"}`}
-                    href={l.href} target="_blank" rel="noreferrer">
-                    {i === 0 && <PlayIcon />} Play on {l.label}
-                  </a>
-                ))}
-              </div>
               <div className="liner__nav">
                 <button type="button" className="round-btn" disabled={older === null}
                   onClick={() => older !== null && setOpenIndex(older)}
@@ -213,6 +198,25 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
                   <Chevron dir="right" />
                 </button>
               </div>
+              <div className="liner__links">
+                {streamLinksOf(album).map((l, i) => (
+                  <a key={l.label} className={`btn ${i === 0 ? "btn--gold" : "btn--ghost"}`}
+                    href={l.href} target="_blank" rel="noreferrer">
+                    {i === 0 && <PlayIcon />} Play on {l.label}
+                  </a>
+                ))}
+              </div>
+              <button
+                ref={coverBtnRef}
+                type="button"
+                className="polaroid polaroid--tilt polaroid--zoomable"
+                onClick={zoomIn}
+                aria-label={`Enlarge ${shortTitle(album)} cover art`}
+              >
+                <img src={coverOf(album)} alt="" className="polaroid__img" />
+              </button>
+              <p className="script script--gold">Vol. {volumeOf(album)} · Christmas {album.yearId}</p>
+              <h2 id="liner-title" className="display display--md">{shortTitle(album)}</h2>
             </div>
 
             <div className="liner__main">
