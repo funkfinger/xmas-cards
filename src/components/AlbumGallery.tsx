@@ -34,7 +34,10 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
   const current = albums[0];
   const vault = albums.slice(1);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const coverBtnRef = useRef<HTMLButtonElement>(null);
+  const zoomBtnRef = useRef<HTMLButtonElement>(null);
 
   const open = useCallback((index: number) => setOpenIndex(index), []);
   const close = useCallback(() => setOpenIndex(null), []);
@@ -63,11 +66,24 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
     return () => document.removeEventListener("click", onClick);
   }, [albums, open]);
 
+  // A different album (or closing the dialog) always starts un-zoomed.
+  useEffect(() => setZoomed(false), [openIndex]);
+
+  const zoomIn = () => {
+    setZoomed(true);
+    requestAnimationFrame(() => zoomBtnRef.current?.focus());
+  };
+  const zoomOut = () => {
+    setZoomed(false);
+    requestAnimationFrame(() => coverBtnRef.current?.focus());
+  };
+
   const album = openIndex !== null ? albums[openIndex] : null;
   const newer = openIndex !== null && openIndex > 0 ? openIndex - 1 : null;
   const older = openIndex !== null && openIndex < albums.length - 1 ? openIndex + 1 : null;
 
   const onDialogKeyDown = (e: React.KeyboardEvent) => {
+    if (zoomed) return;
     if (e.key === "ArrowLeft" && older !== null) setOpenIndex(older);
     if (e.key === "ArrowRight" && newer !== null) setOpenIndex(newer);
   };
@@ -131,6 +147,13 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
         className="liner"
         aria-labelledby="liner-title"
         onClose={close}
+        onCancel={(e) => {
+          // Esc closes the enlarged cover first, then the dialog.
+          if (zoomed) {
+            e.preventDefault();
+            zoomOut();
+          }
+        }}
         onKeyDown={onDialogKeyDown}
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
@@ -138,6 +161,18 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
       >
         {album && (
           <div className="liner__card">
+            {zoomed && (
+              <button
+                ref={zoomBtnRef}
+                type="button"
+                className="liner__zoom"
+                onClick={zoomOut}
+                aria-label="Shrink cover art"
+              >
+                <img src={coverOf(album)} alt={`${shortTitle(album)} cover art`} />
+              </button>
+            )}
+
             <button type="button" className="liner__close" onClick={close} aria-label="Close liner notes">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
@@ -146,9 +181,15 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
             </button>
 
             <div className="liner__side">
-              <div className="polaroid polaroid--tilt">
-                <img src={coverOf(album)} alt={`${shortTitle(album)} cover art`} className="polaroid__img" />
-              </div>
+              <button
+                ref={coverBtnRef}
+                type="button"
+                className="polaroid polaroid--tilt polaroid--zoomable"
+                onClick={zoomIn}
+                aria-label={`Enlarge ${shortTitle(album)} cover art`}
+              >
+                <img src={coverOf(album)} alt="" className="polaroid__img" />
+              </button>
               <p className="script script--gold">Vol. {volumeOf(album)} · Christmas {album.yearId}</p>
               <h2 id="liner-title" className="display display--md">{shortTitle(album)}</h2>
               <div className="liner__links">

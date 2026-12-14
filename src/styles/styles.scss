@@ -311,6 +311,17 @@ a {
   }
 }
 
+@keyframes zoom-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes sway {
   0%,
   100% {
@@ -364,6 +375,16 @@ a {
   &--tilt {
     padding: 10px;
     transform: rotate(-2deg);
+  }
+  &--zoomable {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+    &:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
   }
 }
 
@@ -710,6 +731,30 @@ a {
       height: 14px;
       z-index: 1;
       background: repeating-linear-gradient(-45deg, $red 0 14px, $cream 14px 28px);
+    }
+  }
+  // Enlarged cover, popped over the whole dialog.
+  &__zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 0;
+    background: rgba($pine-deep, 0.9);
+    cursor: zoom-out;
+    animation: zoom-pop 0.22s ease-out;
+    img {
+      display: block;
+      max-width: min(92vw, 1000px);
+      max-height: calc(100vh - 48px);
+      width: auto;
+      height: auto;
+      border: 12px solid $cream;
+      border-radius: 8px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
     }
   }
   &__close {
