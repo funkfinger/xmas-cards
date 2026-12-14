@@ -175,15 +175,12 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
             </div>
 
             <div className="liner__main">
-              <div className="liner__head">
-                <h3 className="display display--sm">Side A &amp; Side B</h3>
-                {album.songs.length > 0 && (
-                  <span className="liner__meta">
-                    {album.songs.length} tracks · {runtimeOf(album)}
-                  </span>
-                )}
-              </div>
               <TrackList tracks={album.songs} />
+              {album.songs.length > 0 && (
+                <p className="liner__meta">
+                  {album.songs.length} tracks · {runtimeOf(album)}
+                </p>
+              )}
             </div>
           </div>
         )}

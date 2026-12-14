@@ -771,7 +771,7 @@ a {
   &__main {
     flex: 999 1 480px;
     min-width: 0;
-    padding: 54px 44px 36px 40px;
+    padding: 84px 44px 36px 40px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -786,14 +786,8 @@ a {
       padding: 8px 0;
     }
   }
-  &__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
-    padding-right: 52px;
-  }
   &__meta {
+    margin: 4px 0 0;
     font-size: 15px;
     font-weight: 700;
     color: $green;
