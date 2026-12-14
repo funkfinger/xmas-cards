@@ -1,0 +1,23 @@
+---
+// A light, static scatter of snowflakes for dark sections.
+interface Props {
+  count?: number;
+}
+const { count = 34 } = Astro.props;
+const flakes = Array.from({ length: count }, (_, i) => ({
+  x: ((i * 37.7) % 100).toFixed(1),
+  y: ((i * 53.3) % 100).toFixed(1),
+  size: 3 + (i % 4) * 2,
+  opacity: (0.18 + (i % 5) * 0.08).toFixed(2),
+}));
+---
+
+<div class="snow" aria-hidden="true">
+  {
+    flakes.map((f) => (
+      <span
+        style={`left:${f.x}%;top:${f.y}%;width:${f.size}px;height:${f.size}px;opacity:${f.opacity}`}
+      />
+    ))
+  }
+</div>

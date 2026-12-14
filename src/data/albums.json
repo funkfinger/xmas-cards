@@ -1,5 +1,172 @@
 [
   {
+    "yearId": 2026,
+    "albumImage": "images/2026/cover.jpg",
+    "albumTitle": "#29: Merry Krampus Kristmas",
+    "albumDownloadUrl": "",
+    "onSpotify": "",
+    "onAmazon": "",
+    "onAppleMusic": "https://music.apple.com/us/playlist/xmas-2026/pl.u-ZG8mSl5mD",
+    "songs": [
+      {
+        "songTitle": "What A Lousy, Rotten Christmas",
+        "songArtist": "NEIL SEDAKA",
+        "songDuration": "2:50",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "I Love Christmas",
+        "songArtist": "Tegan and Sara",
+        "songDuration": "2:47",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Run Rudolph Run",
+        "songArtist": "King Stingray",
+        "songDuration": "3:17",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "take me home (4 christmas)",
+        "songArtist": "Olivia Rodrigo",
+        "songDuration": "2:58",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "A Merry Black Christmas",
+        "songArtist": "Roy C",
+        "songDuration": "2:42",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Santa Claus Got Stuck (In My Chimney) [feat. The Ink Spots]",
+        "songArtist": "Ella Fitzgerald",
+        "songDuration": "3:09",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Santa Claus Llego a la Ciudad (Santa Claus Is Coming to Town)",
+        "songArtist": "Luis Miguel",
+        "songDuration": "1:56",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Have Your Merry Christmas With Me",
+        "songArtist": "Kat Edmonson",
+        "songDuration": "3:59",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Have Yourself A Merry Little Christmas (from \"Oh. What. Fun.\")",
+        "songArtist": "St. Vincent",
+        "songDuration": "2:33",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "To an Empath at Christmas Time",
+        "songArtist": "Alanis Morissette",
+        "songDuration": "4:12",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Half Holiday",
+        "songArtist": "The Ettes",
+        "songDuration": "3:03",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "The Blizzard of '78",
+        "songArtist": "Superchunk",
+        "songDuration": "2:19",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Scared of Christmas",
+        "songArtist": "bootleg gizzard",
+        "songDuration": "2:12",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Nadolig (Gad e Gyd i Gwmpo)",
+        "songArtist": "Rogue Jones",
+        "songDuration": "4:04",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "True Meaning of the Season",
+        "songArtist": "Jazz Emu",
+        "songDuration": "2:45",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "On This Christmas (It Only Gets Better)",
+        "songArtist": "Sufjan Stevens",
+        "songDuration": "3:23",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "The Christmas Song",
+        "songArtist": "The Milk Carton Kids",
+        "songDuration": "2:57",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Christmas in L.A. (feat. Theo Katzman & David T. Walker)",
+        "songArtist": "Vulfpeck",
+        "songDuration": "3:03",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "A Stevie Wonder Chanukkah",
+        "songArtist": "Shir Soul",
+        "songDuration": "3:38",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Christmas Came Early",
+        "songArtist": "LISA",
+        "songDuration": "2:55",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Love for Christmas",
+        "songArtist": "The Gems",
+        "songDuration": "2:51",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Trying To Get There (feat. Leon Bridges)",
+        "songArtist": "Kamasi Washington & Peanuts",
+        "songDuration": "2:24",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "My Little Drum",
+        "songArtist": "Zach Tenorio, PWNT & Kosta G",
+        "songDuration": "3:27",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Calico Christmas",
+        "songArtist": "Lana Del Rey",
+        "songDuration": "4:18",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Pretty Paper",
+        "songArtist": "Willie Nelson & The Red Clay Strays",
+        "songDuration": "3:53",
+        "songUrl": ""
+      },
+      {
+        "songTitle": "Hard Candy Christmas",
+        "songArtist": "Dolly Parton",
+        "songDuration": "3:56",
+        "songUrl": ""
+      }
+    ]
+  },
+  {
     "yearId": 2025,
     "albumImage": "images/2025/cover.jpg",
     "albumTitle": "#28: Merry Cryptid 2",
@@ -454,7 +621,6 @@
         "songDuration": "3:49",
         "songUrl": ""
       },
-
       {
         "songTitle": "Cold As Hell",
         "songArtist": "The Gregory Brothers",
@@ -777,7 +943,6 @@
       }
     ]
   },
-
   {
     "yearId": 2020,
     "albumImage": "/images/2020/cover.png",
@@ -2333,7 +2498,7 @@
   {
     "yearId": 2010,
     "albumImage": "/images/2010/cover.jpg",
-    "albumTitle": "#14: Xmas Card 2010: Happy Ho-Ho Holidays",
+    "albumTitle": "#13: Xmas Card 2010: Happy Ho-Ho Holidays",
     "albumDownloadUrl": "http://funkfinger.com.s3.amazonaws.com/xmas/albums/xmas_2010/2010.zip",
     "songs": [
       {
@@ -2649,7 +2814,7 @@
   {
     "yearId": 2008,
     "albumImage": "/images/2008/cover.jpg",
-    "albumTitle": "#14: Xmas Card 2008: Holiday Dance-y Dance",
+    "albumTitle": "#11: Xmas Card 2008: Holiday Dance-y Dance",
     "albumDownloadUrl": "http://funkfinger.com.s3.amazonaws.com/xmas/albums/xmas_2008/2008.zip",
     "songs": [
       {
@@ -4163,7 +4328,7 @@
   {
     "yearId": 1998,
     "albumImage": "/images/1998/cover.jpg",
-    "albumTitle": "#1: Xmas Card 1998: The Begining",
+    "albumTitle": "#1: Xmas Card 1998: The Beginning",
     "albumDownloadUrl": "http://funkfinger.com.s3.amazonaws.com/xmas/albums/xmas_1998/1998.zip",
     "songs": [
       {

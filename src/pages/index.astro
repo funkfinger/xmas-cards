@@ -1,10 +1,23 @@
 ---
-import Lights from '../components/Lights';
+import Lights from '../components/Lights.astro';
+import Snow from '../components/Snow.astro';
 import AlbumGallery from '../components/AlbumGallery';
 import '../styles/styles.scss';
 
-// Import the albums data
 import albumsData from '../data/albums.json';
+import {
+  type AlbumData,
+  ALL_YEARS_PLAYLIST,
+  coverOf,
+  shortTitle,
+  streamLinksOf,
+  volumeOf,
+} from '../lib/albums';
+
+const albums = albumsData as AlbumData[];
+const current = albums[0];
+const playCurrent = streamLinksOf(current)[0];
+const firstYear = albums[albums.length - 1].yearId;
 ---
 
 <!doctype html>
@@ -13,45 +26,92 @@ import albumsData from '../data/albums.json';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/tree.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,100,1;1,9..144,400..900,100,1&family=Figtree:wght@400;500;700;800&family=Mountains+of+Christmas:wght@700&display=swap"
+    />
+    <meta name="theme-color" content="#0d3b2c" />
     <title>Carrie, Jay & Wilson's MERRY MERRY XMAS</title>
   </head>
   <body>
-    <div class="page">
-      <header>
-        <h1>
-          <small>Carrie, Jay &amp; Wilson's</small> MERRY MERRY XMAS
-        </h1>
-        <a
-          href="https://open.spotify.com/playlist/7gHCWiuQwjU8dgDA6tIQby?si=lb1_BWdRQm6lLYDMpP4olQ"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <div class="stream-link">
-            <div class="stream-link-icon stream-link-item">
-              <img
-                src="/images/spotify-white.png"
-                alt="stream on Spotify"
-                title="stream on Spotify"
-                class="link-logo"
-              />
-            </div>
-            <div class="stream-link-text stream-link-item">stream them all!</div>
+    <header class="hero">
+      <Snow />
+      <Lights />
+      <div class="hero__inner wrap">
+        <div class="hero__copy">
+          <p class="script script--gold hero__from">Carrie, Jay &amp; Wilson’s</p>
+          <h1 class="display display--xl">Merry Merry <em>Xmas!</em></h1>
+          <p class="hero__lede">
+            A homemade holiday mixtape, mailed out every December since {firstYear}.
+            {albums.length} volumes of crooners, oddballs and deep-cut carols — pull up a
+            chair and hit play.
+          </p>
+          <div class="btn-row">
+            {
+              playCurrent && (
+                <a class="btn btn--gold" href={playCurrent.href} target="_blank" rel="noreferrer">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                  Play this year’s card
+                </a>
+              )
+            }
+            <a class="btn btn--outline" href={ALL_YEARS_PLAYLIST} target="_blank" rel="noreferrer">
+              Stream every year
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
           </div>
-        </a>
-        <Lights />
-      </header>
+        </div>
 
-      <AlbumGallery albums={albumsData} client:load />
+        <div class="hero__art">
+          <a class="hanging" href="#this-year-title" data-open-album={current.yearId}
+            aria-label={`${shortTitle(current)} — show tracklist`}>
+            <span class="polaroid">
+              <img class="polaroid__img" src={coverOf(current)} alt={`${shortTitle(current)} cover art`}
+                width="520" />
+              <span class="polaroid__caption">
+                <span class="polaroid__title">{shortTitle(current)}</span>
+                <span class="script script--red">Vol. {volumeOf(current)}</span>
+              </span>
+            </span>
+            <span class="seal">
+              <span class="seal__top">Fresh for</span>
+              <span class="seal__year">{current.yearId}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
 
-      <footer>
-        <p>
+    <div class="stripe stripe--red" aria-hidden="true"></div>
+
+    <main>
+      <AlbumGallery albums={albums} client:load />
+    </main>
+
+    <div class="stripe stripe--green" aria-hidden="true"></div>
+    <footer class="footer">
+      <div class="footer__inner wrap">
+        <div class="footer__sign">
+          <p class="display display--md">Happy holidays!</p>
+          <p class="script script--gold">love, Carrie, Jay &amp; Wilson</p>
+          <p class="footer__url">xmas.funkfinger.com</p>
+        </div>
+        <p class="footer__legal">
           All media on this website is for sampling and promotional purposes and we encourage you
           to purchase the albums of any song you hear and like. If you have rights to any of the
           media here (or represent those who do) and feel that we have not used your media in the
           way it was intended, please contact us (xmas [at] irk dot com) and we'll remove it.
           Happy holidays!
         </p>
-      </footer>
-    </div>
+      </div>
+    </footer>
   </body>
 </html>
