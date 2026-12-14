@@ -426,6 +426,13 @@ a {
     align-items: center;
     gap: 56px;
     padding-top: 40px;
+    // Wide screens: two columns, with the cover taking the larger share.
+    @media (min-width: 1000px) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 64px;
+      max-width: 1400px;
+    }
   }
   &__copy {
     flex: 999 1 520px;
@@ -457,13 +464,16 @@ a {
     display: flex;
     justify-content: center;
     padding-top: 20px;
+    @media (min-width: 1000px) {
+      padding-top: 60px;
+    }
   }
 }
 
 .hanging {
   position: relative;
   display: block;
-  width: 520px;
+  width: 640px;
   max-width: calc(100% - 30px);
   text-decoration: none;
   color: inherit;
