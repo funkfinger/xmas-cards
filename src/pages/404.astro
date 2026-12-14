@@ -1,4 +1,6 @@
 ---
+import Lights from '../components/Lights.astro';
+import Snow from '../components/Snow.astro';
 import '../styles/styles.scss';
 ---
 
@@ -8,17 +10,22 @@ import '../styles/styles.scss';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/tree.png" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,100,1;1,9..144,400..900,100,1&family=Figtree:wght@400;500;700;800&family=Mountains+of+Christmas:wght@700&display=swap"
+    />
     <title>404 - Page Not Found</title>
   </head>
   <body>
-    <div class="page">
-      <header>
-        <h1>404 - Page Not Found</h1>
-      </header>
-      <main style="text-align: center; padding: 2rem;">
-        <p>Sorry, the page you're looking for doesn't exist.</p>
-        <p><a href="/">Go back home</a></p>
-      </main>
-    </div>
+    <header class="hero" style="min-height: 100vh">
+      <Snow />
+      <Lights />
+      <div class="hero__inner wrap" style="flex-direction: column; align-items: flex-start; gap: 24px">
+        <p class="script script--gold hero__from">Uh oh…</p>
+        <h1 class="display display--xl">Lost in the <em>snow</em></h1>
+        <p class="hero__lede">The page you’re looking for must have wandered off with the elves.</p>
+        <a class="btn btn--gold" href="/">Back to the tree</a>
+      </div>
+    </header>
   </body>
 </html>

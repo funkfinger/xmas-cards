@@ -1,0 +1,26 @@
+---
+// A hanging string of twinkling bulbs. Pure CSS, no client JS.
+const colors = ["#ff5a4e", "#f4b942", "#5fd3a6", "#6bb8f0", "#f38bb4"];
+const bulbs = Array.from({ length: 28 }, (_, i) => ({
+  color: colors[i % colors.length],
+  drop: 6 + Math.round(16 * Math.abs(Math.sin(((i + 0.5) * Math.PI) / 2))),
+  tilt: i % 2 ? 8 : -8,
+  delay: ((i * 0.37) % 1.8).toFixed(2),
+}));
+---
+
+<div class="lights" aria-hidden="true">
+  <svg class="lights__wire" viewBox="0 0 1440 40" preserveAspectRatio="none">
+    <path d="M0 6 Q60 40 120 6 T240 6 T360 6 T480 6 T600 6 T720 6 T840 6 T960 6 T1080 6 T1200 6 T1320 6 T1440 6"></path>
+  </svg>
+  <ul class="lights__row">
+    {
+      bulbs.map((b) => (
+        <li
+          class="lights__bulb"
+          style={`--c:${b.color};--drop:${b.drop}px;--tilt:${b.tilt}deg;--delay:${b.delay}s`}
+        />
+      ))
+    }
+  </ul>
+</div>

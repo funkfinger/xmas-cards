@@ -2333,7 +2333,7 @@
   {
     "yearId": 2010,
     "albumImage": "/images/2010/cover.jpg",
-    "albumTitle": "#14: Xmas Card 2010: Happy Ho-Ho Holidays",
+    "albumTitle": "#13: Xmas Card 2010: Happy Ho-Ho Holidays",
     "albumDownloadUrl": "http://funkfinger.com.s3.amazonaws.com/xmas/albums/xmas_2010/2010.zip",
     "songs": [
       {
@@ -2649,7 +2649,7 @@
   {
     "yearId": 2008,
     "albumImage": "/images/2008/cover.jpg",
-    "albumTitle": "#14: Xmas Card 2008: Holiday Dance-y Dance",
+    "albumTitle": "#11: Xmas Card 2008: Holiday Dance-y Dance",
     "albumDownloadUrl": "http://funkfinger.com.s3.amazonaws.com/xmas/albums/xmas_2008/2008.zip",
     "songs": [
       {
@@ -4163,7 +4163,7 @@
   {
     "yearId": 1998,
     "albumImage": "/images/1998/cover.jpg",
-    "albumTitle": "#1: Xmas Card 1998: The Begining",
+    "albumTitle": "#1: Xmas Card 1998: The Beginning",
     "albumDownloadUrl": "http://funkfinger.com.s3.amazonaws.com/xmas/albums/xmas_1998/1998.zip",
     "songs": [
       {
