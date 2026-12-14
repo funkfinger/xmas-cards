@@ -582,28 +582,6 @@ a {
   }
 }
 
-.stats {
-  display: flex;
-  gap: 28px;
-  margin-top: 8px;
-  > div {
-    display: flex;
-    flex-direction: column;
-  }
-  &__num {
-    font-family: $display;
-    font-weight: 900;
-    font-size: 40px;
-    line-height: 1.1;
-    color: $red-text;
-  }
-  &__label {
-    font-size: 14px;
-    font-weight: 700;
-    color: $muted;
-  }
-}
-
 // ─── Vault ────────────────────────────────────────────────────
 .vault {
   padding-top: 72px;
@@ -615,15 +593,6 @@ a {
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 44px;
-    .script {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
-  }
-  &__lede {
-    margin: 0;
-    max-width: 24em;
-    color: $ink-soft;
   }
   &__grid {
     margin: 0;

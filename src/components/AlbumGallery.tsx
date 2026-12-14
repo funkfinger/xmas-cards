@@ -79,17 +79,8 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
       {/* THIS YEAR */}
       <section className="this-year wrap" aria-labelledby="this-year-title">
         <div className="this-year__intro">
-          <p className="eyebrow">This year’s card · Vol. {volumeOf(current)}</p>
+          <p className="eyebrow">{current.yearId} - #{volumeOf(current)}</p>
           <h2 id="this-year-title" className="display display--lg">{shortTitle(current)}</h2>
-          <div className="stats">
-            {current.songs.length > 0 && (
-              <>
-                <div><span className="stats__num">{current.songs.length}</span><span className="stats__label">tracks</span></div>
-                <div><span className="stats__num">{runtimeOf(current)}</span><span className="stats__label">of cheer</span></div>
-              </>
-            )}
-            <div><span className="stats__num">{volumeOf(current)}</span><span className="stats__label">years running</span></div>
-          </div>
           <div className="btn-row">
             {currentLinks[0] && (
               <a className="btn btn--gold" href={currentLinks[0].href} target="_blank" rel="noreferrer">
@@ -109,13 +100,9 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
       {/* THE VAULT */}
       <section className="vault wrap" aria-labelledby="vault-title">
         <div className="vault__head">
-          <div>
-            <p className="script script--red">{vault.length} more under the tree…</p>
-            <h2 id="vault-title" className="display display--lg">
-              The Vault, {vault[vault.length - 1]?.yearId}–{vault[0]?.yearId}
-            </h2>
-          </div>
-          <p className="vault__lede">Every card we’ve ever sent. Tap a cover to unwrap its tracklist.</p>
+          <h2 id="vault-title" className="display display--lg">
+            The Vault, {vault[vault.length - 1]?.yearId}–{vault[0]?.yearId}
+          </h2>
         </div>
 
         <ul className="vault__grid">

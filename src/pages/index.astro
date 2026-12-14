@@ -17,7 +17,6 @@ import {
 const albums = albumsData as AlbumData[];
 const current = albums[0];
 const playCurrent = streamLinksOf(current)[0];
-const firstYear = albums[albums.length - 1].yearId;
 ---
 
 <!doctype html>
@@ -44,9 +43,7 @@ const firstYear = albums[albums.length - 1].yearId;
           <p class="script script--gold hero__from">Carrie, Jay &amp; Wilson’s</p>
           <h1 class="display display--xl">Merry Merry <em>Xmas!</em></h1>
           <p class="hero__lede">
-            A homemade holiday mixtape, mailed out every December since {firstYear}.
-            {albums.length} volumes of crooners, oddballs and deep-cut carols — pull up a
-            chair and hit play.
+            From ours to yours. Merry Everything!
           </p>
           <div class="btn-row">
             {
