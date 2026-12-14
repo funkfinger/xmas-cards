@@ -311,6 +311,17 @@ a {
   }
 }
 
+@keyframes zoom-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes sway {
   0%,
   100% {
@@ -364,6 +375,16 @@ a {
   &--tilt {
     padding: 10px;
     transform: rotate(-2deg);
+  }
+  &--zoomable {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+    &:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
   }
 }
 
@@ -426,6 +447,13 @@ a {
     align-items: center;
     gap: 56px;
     padding-top: 40px;
+    // Wide screens: two columns, with the cover taking the larger share.
+    @media (min-width: 1000px) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 64px;
+      max-width: 1400px;
+    }
   }
   &__copy {
     flex: 999 1 520px;
@@ -457,13 +485,16 @@ a {
     display: flex;
     justify-content: center;
     padding-top: 20px;
+    @media (min-width: 1000px) {
+      padding-top: 60px;
+    }
   }
 }
 
 .hanging {
   position: relative;
   display: block;
-  width: 520px;
+  width: 640px;
   max-width: calc(100% - 30px);
   text-decoration: none;
   color: inherit;
@@ -572,28 +603,6 @@ a {
   }
 }
 
-.stats {
-  display: flex;
-  gap: 28px;
-  margin-top: 8px;
-  > div {
-    display: flex;
-    flex-direction: column;
-  }
-  &__num {
-    font-family: $display;
-    font-weight: 900;
-    font-size: 40px;
-    line-height: 1.1;
-    color: $red-text;
-  }
-  &__label {
-    font-size: 14px;
-    font-weight: 700;
-    color: $muted;
-  }
-}
-
 // ─── Vault ────────────────────────────────────────────────────
 .vault {
   padding-top: 72px;
@@ -605,15 +614,6 @@ a {
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 44px;
-    .script {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
-  }
-  &__lede {
-    margin: 0;
-    max-width: 24em;
-    color: $ink-soft;
   }
   &__grid {
     margin: 0;
@@ -709,6 +709,9 @@ a {
   width: min(1040px, calc(100% - 32px));
   max-width: none;
   max-height: calc(100% - 32px);
+  // Pinned to the top (not centred) so the year arrows stay put whatever
+  // the album's height.
+  margin: 16px auto auto;
   padding: 0;
   border: 0;
   border-radius: 22px;
@@ -731,6 +734,30 @@ a {
       height: 14px;
       z-index: 1;
       background: repeating-linear-gradient(-45deg, $red 0 14px, $cream 14px 28px);
+    }
+  }
+  // Enlarged cover, popped over the whole dialog.
+  &__zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 0;
+    background: rgba($pine-deep, 0.9);
+    cursor: zoom-out;
+    animation: zoom-pop 0.22s ease-out;
+    img {
+      display: block;
+      max-width: min(92vw, 1000px);
+      max-height: calc(100vh - 48px);
+      width: auto;
+      height: auto;
+      border: 12px solid $cream;
+      border-radius: 8px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
     }
   }
   &__close {
@@ -761,11 +788,13 @@ a {
     @media (min-width: 900px) {
       flex: 0 0 400px;
     }
+    // Phones: start below the close button so the year arrows never sit under it.
     @media (max-width: 600px) {
-      padding: 48px 22px 24px;
+      padding: 88px 22px 24px;
     }
     .polaroid {
       max-width: 340px;
+      margin-top: 8px;
     }
     .script {
       margin-top: 8px;
@@ -775,7 +804,9 @@ a {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 6px;
+    &:empty {
+      display: none;
+    }
     .btn {
       width: 100%;
     }
@@ -784,7 +815,6 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 8px;
     font-family: $display;
     font-weight: 900;
     font-size: 22px;
@@ -792,7 +822,7 @@ a {
   &__main {
     flex: 999 1 480px;
     min-width: 0;
-    padding: 54px 44px 36px 40px;
+    padding: 84px 44px 36px 40px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -807,14 +837,8 @@ a {
       padding: 8px 0;
     }
   }
-  &__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 16px;
-    padding-right: 52px;
-  }
   &__meta {
+    margin: 4px 0 0;
     font-size: 15px;
     font-weight: 700;
     color: $green;

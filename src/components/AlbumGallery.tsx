@@ -34,7 +34,10 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
   const current = albums[0];
   const vault = albums.slice(1);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const coverBtnRef = useRef<HTMLButtonElement>(null);
+  const zoomBtnRef = useRef<HTMLButtonElement>(null);
 
   const open = useCallback((index: number) => setOpenIndex(index), []);
   const close = useCallback(() => setOpenIndex(null), []);
@@ -63,11 +66,28 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
     return () => document.removeEventListener("click", onClick);
   }, [albums, open]);
 
+  // A different album (or closing the dialog) always starts un-zoomed and
+  // scrolled to the top, so the year arrows stay in the same place.
+  useEffect(() => {
+    setZoomed(false);
+    if (dialogRef.current) dialogRef.current.scrollTop = 0;
+  }, [openIndex]);
+
+  const zoomIn = () => {
+    setZoomed(true);
+    requestAnimationFrame(() => zoomBtnRef.current?.focus());
+  };
+  const zoomOut = () => {
+    setZoomed(false);
+    requestAnimationFrame(() => coverBtnRef.current?.focus());
+  };
+
   const album = openIndex !== null ? albums[openIndex] : null;
   const newer = openIndex !== null && openIndex > 0 ? openIndex - 1 : null;
   const older = openIndex !== null && openIndex < albums.length - 1 ? openIndex + 1 : null;
 
   const onDialogKeyDown = (e: React.KeyboardEvent) => {
+    if (zoomed) return;
     if (e.key === "ArrowLeft" && older !== null) setOpenIndex(older);
     if (e.key === "ArrowRight" && newer !== null) setOpenIndex(newer);
   };
@@ -79,17 +99,8 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
       {/* THIS YEAR */}
       <section className="this-year wrap" aria-labelledby="this-year-title">
         <div className="this-year__intro">
-          <p className="eyebrow">This year’s card · Vol. {volumeOf(current)}</p>
+          <p className="eyebrow">{current.yearId} - #{volumeOf(current)}</p>
           <h2 id="this-year-title" className="display display--lg">{shortTitle(current)}</h2>
-          <div className="stats">
-            {current.songs.length > 0 && (
-              <>
-                <div><span className="stats__num">{current.songs.length}</span><span className="stats__label">tracks</span></div>
-                <div><span className="stats__num">{runtimeOf(current)}</span><span className="stats__label">of cheer</span></div>
-              </>
-            )}
-            <div><span className="stats__num">{volumeOf(current)}</span><span className="stats__label">years running</span></div>
-          </div>
           <div className="btn-row">
             {currentLinks[0] && (
               <a className="btn btn--gold" href={currentLinks[0].href} target="_blank" rel="noreferrer">
@@ -109,13 +120,9 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
       {/* THE VAULT */}
       <section className="vault wrap" aria-labelledby="vault-title">
         <div className="vault__head">
-          <div>
-            <p className="script script--red">{vault.length} more under the tree…</p>
-            <h2 id="vault-title" className="display display--lg">
-              The Vault, {vault[vault.length - 1]?.yearId}–{vault[0]?.yearId}
-            </h2>
-          </div>
-          <p className="vault__lede">Every card we’ve ever sent. Tap a cover to unwrap its tracklist.</p>
+          <h2 id="vault-title" className="display display--lg">
+            The Vault, {vault[vault.length - 1]?.yearId}–{vault[0]?.yearId}
+          </h2>
         </div>
 
         <ul className="vault__grid">
@@ -144,6 +151,13 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
         className="liner"
         aria-labelledby="liner-title"
         onClose={close}
+        onCancel={(e) => {
+          // Esc closes the enlarged cover first, then the dialog.
+          if (zoomed) {
+            e.preventDefault();
+            zoomOut();
+          }
+        }}
         onKeyDown={onDialogKeyDown}
         onClick={(e) => {
           if (e.target === dialogRef.current) close();
@@ -151,6 +165,18 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
       >
         {album && (
           <div className="liner__card">
+            {zoomed && (
+              <button
+                ref={zoomBtnRef}
+                type="button"
+                className="liner__zoom"
+                onClick={zoomOut}
+                aria-label="Shrink cover art"
+              >
+                <img src={coverOf(album)} alt={`${shortTitle(album)} cover art`} />
+              </button>
+            )}
+
             <button type="button" className="liner__close" onClick={close} aria-label="Close liner notes">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
@@ -159,19 +185,6 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
             </button>
 
             <div className="liner__side">
-              <div className="polaroid polaroid--tilt">
-                <img src={coverOf(album)} alt={`${shortTitle(album)} cover art`} className="polaroid__img" />
-              </div>
-              <p className="script script--gold">Vol. {volumeOf(album)} · Christmas {album.yearId}</p>
-              <h2 id="liner-title" className="display display--md">{shortTitle(album)}</h2>
-              <div className="liner__links">
-                {streamLinksOf(album).map((l, i) => (
-                  <a key={l.label} className={`btn ${i === 0 ? "btn--gold" : "btn--ghost"}`}
-                    href={l.href} target="_blank" rel="noreferrer">
-                    {i === 0 && <PlayIcon />} Play on {l.label}
-                  </a>
-                ))}
-              </div>
               <div className="liner__nav">
                 <button type="button" className="round-btn" disabled={older === null}
                   onClick={() => older !== null && setOpenIndex(older)}
@@ -185,18 +198,34 @@ const AlbumGallery: React.FC<AlbumGalleryProps> = ({ albums }) => {
                   <Chevron dir="right" />
                 </button>
               </div>
+              <div className="liner__links">
+                {streamLinksOf(album).map((l, i) => (
+                  <a key={l.label} className={`btn ${i === 0 ? "btn--gold" : "btn--ghost"}`}
+                    href={l.href} target="_blank" rel="noreferrer">
+                    {i === 0 && <PlayIcon />} Play on {l.label}
+                  </a>
+                ))}
+              </div>
+              <button
+                ref={coverBtnRef}
+                type="button"
+                className="polaroid polaroid--tilt polaroid--zoomable"
+                onClick={zoomIn}
+                aria-label={`Enlarge ${shortTitle(album)} cover art`}
+              >
+                <img src={coverOf(album)} alt="" className="polaroid__img" />
+              </button>
+              <p className="script script--gold">Vol. {volumeOf(album)} · Christmas {album.yearId}</p>
+              <h2 id="liner-title" className="display display--md">{shortTitle(album)}</h2>
             </div>
 
             <div className="liner__main">
-              <div className="liner__head">
-                <h3 className="display display--sm">Side A &amp; Side B</h3>
-                {album.songs.length > 0 && (
-                  <span className="liner__meta">
-                    {album.songs.length} tracks · {runtimeOf(album)}
-                  </span>
-                )}
-              </div>
               <TrackList tracks={album.songs} />
+              {album.songs.length > 0 && (
+                <p className="liner__meta">
+                  {album.songs.length} tracks · {runtimeOf(album)}
+                </p>
+              )}
             </div>
           </div>
         )}
