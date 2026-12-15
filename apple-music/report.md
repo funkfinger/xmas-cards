@@ -5,11 +5,12 @@ Checked 2026-12-15 against Apple's public search API. 703 tracks on the site.
 | Status | Tracks | Meaning |
 | --- | --- | --- |
 | found | 542 | Title and artist match |
-| check | 9 | Probably right, but the title or artist credit differs: worth a glance |
+| confirmed | 8 | Checked by hand (scripts/apple-music-overrides.json) |
+| check | 0 | Probably right, but the title or artist credit differs: worth a glance |
 | other artist | 125 | Only someone else's recording of the song is there (left out of the playlist) |
-| not found | 27 | Nothing close |
+| not found | 28 | Nothing close |
 
-The playlist files hold 546 songs ("found" plus "check", duplicates removed), oldest year first.
+The playlist files hold 545 songs ("found", "confirmed" and "check", duplicates removed), oldest year first.
 
 ## By year
 
@@ -28,7 +29,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 | 2008 | 25 | 16 | 64% |
 | 2009 | 24 | 19 | 79% |
 | 2010 | 26 | 18 | 69% |
-| 2011 | 25 | 14 | 56% |
+| 2011 | 25 | 13 | 52% |
 | 2012 | 24 | 16 | 67% |
 | 2013 | 24 | 18 | 75% |
 | 2014 | 24 | 21 | 88% |
@@ -45,17 +46,9 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 | 2025 | 25 | 25 | 100% |
 | 2026 | 26 | 23 | 88% |
 
-## Check these (9)
+## Check these (0)
 
-- 1998 #8: **Here Comes Santa Claus** — Elvis → [Here Comes Santa Claus (Right Down Santa Claus Lane) — Elvis Presley](https://music.apple.com/us/album/here-comes-santa-claus-right-down-santa-claus-lane/563624878?i=563625354)
-- 2001 #9: **Christmas At K-Mart** — Root Boy Slim → [Xmas At K-Mart — Root Boy Slim & The Sex Change Band](https://music.apple.com/us/album/xmas-at-k-mart/348765011?i=348765017)
-- 2001 #16: **I Want A Hippo For Christmas** — Gayla Peevey → [I Want a Hippopotamus for Christmas (Hippo the Hero) — Gayla Peevey](https://music.apple.com/us/album/i-want-a-hippopotamus-for-christmas-hippo-the-hero/347348958?i=347348961)
-- 2002 #12: **God Rest Ye Merry Gentelman** — Barenaked Ladies & Sarah McLachlan → [God Rest Ye Merry Gentlemen / We Three Kings (feat. Sarah McLachlan) — Barenaked Ladies](https://music.apple.com/us/album/god-rest-ye-merry-gentlemen-we-three-kings-feat-sarah/1440763163?i=1440764068)
-- 2003 #15: **What I Want For Christmas** — Macy Gray → [All I Want for Christmas — Macy Gray](https://music.apple.com/us/album/all-i-want-for-christmas/1062025114?i=1062025647)
-- 2004 #24: **Little Toy Trains** — Roger Miller → [Old Toy Trains (Single Version) — Roger Miller](https://music.apple.com/us/album/old-toy-trains-single-version/1434907574?i=1434907899)
-- 2006 #10: **Christmas Reindeer** — The Knife → [Reindeer — The Knife](https://music.apple.com/us/album/reindeer/94467122?i=94466894)
-- 2009 #4: **My Christmas Bells** — Hard Call Christmas → [My Christmas Bells (Vocals) — Hard Call Xmas](https://music.apple.com/us/album/my-christmas-bells-vocals/1107646856?i=1107647044)
-- 2011 #9: **Wishes** — The Bird And The Bee → [Wishes — Sizzle Bird](https://music.apple.com/us/album/wishes/1868536992?i=1868537060)
+_None._
 
 ## Only another artist's version (125)
 
@@ -185,7 +178,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 - 2026 #15: **True Meaning of the Season** — Jazz Emu → [True Meaning of the Season (Generosity and Goodwill) — CozyCoffeeLofi](https://music.apple.com/us/album/true-meaning-of-the-season-generosity-and-goodwill/1860225042?i=1860225880)
 - 2026 #17: **The Christmas Song** — The Milk Carton Kids → [The Christmas Song (Merry Christmas to You) — Nat "King" Cole](https://music.apple.com/us/album/the-christmas-song-merry-christmas-to-you/1435551048?i=1435551062)
 
-## Not found (27)
+## Not found (28)
 
 - 1998 #14: **Merry Xmess** — Sun 60
 - 1999 #1: **Xmas On A Boat** — Coin
@@ -206,6 +199,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 - 2009 #10: **Santa's Goin' To Kokomo** — Mike Love
 - 2009 #12: **Jew 4 Xmas** — Coconut & the Duke
 - 2009 #23: **Boogaloo Santa Claus** — J.D. McDonald
+- 2011 #9: **Wishes** — The Bird And The Bee
 - 2011 #14: **Mean Old Jews Who Crucify My Lord** — Sister Albertha Harris Lewis
 - 2012 #1: **Happy Fucking Holidays [Explicit]** — Starfucker
 - 2012 #23: **My Baby Fell For Ol' St. Nick - Dada** — Dada
