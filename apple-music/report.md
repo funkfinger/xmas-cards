@@ -5,12 +5,12 @@ Checked 2026-12-15 against Apple's public search API. 703 tracks on the site.
 | Status | Tracks | Meaning |
 | --- | --- | --- |
 | found | 542 | Title and artist match |
-| confirmed | 8 | Checked by hand (scripts/apple-music-overrides.json) |
+| confirmed | 9 | Checked by hand (scripts/apple-music-overrides.json) |
 | check | 0 | Probably right, but the title or artist credit differs: worth a glance |
-| other artist | 125 | Only someone else's recording of the song is there (left out of the playlist) |
+| other artist | 124 | Only someone else's recording of the song is there (left out of the playlist) |
 | not found | 28 | Nothing close |
 
-The playlist files hold 545 songs ("found", "confirmed" and "check", duplicates removed), oldest year first.
+The playlist files hold 546 songs ("found", "confirmed" and "check", duplicates removed), oldest year first.
 
 ## By year
 
@@ -18,7 +18,7 @@ The playlist files hold 545 songs ("found", "confirmed" and "check", duplicates 
 | --- | --- | --- | --- |
 | 1998 | 22 | 16 | 73% |
 | 1999 | 22 | 15 | 68% |
-| 2000 | 20 | 12 | 60% |
+| 2000 | 20 | 13 | 65% |
 | 2001 | 22 | 16 | 73% |
 | 2002 | 22 | 17 | 77% |
 | 2003 | 24 | 17 | 71% |
@@ -50,7 +50,7 @@ The playlist files hold 545 songs ("found", "confirmed" and "check", duplicates 
 
 _None._
 
-## Only another artist's version (125)
+## Only another artist's version (124)
 
 - 1998 #1: **Heat Miser** — Heat Miser (from The Year Without Santa Claus) → [Heat Miser (feat. Alexis J. Leon & Njaski) — The Velvet Tomato Experiment](https://music.apple.com/us/album/heat-miser-feat-alexis-j-leon-njaski/1711235603?i=1711235606)
 - 1998 #4: **Daddy's Drinking Up Our Christmas** — Commander Cody → [Daddy's Drinking Up Our Christmas — John Guliak](https://music.apple.com/us/album/daddys-drinking-up-our-christmas/99907181?i=99904984)
@@ -63,7 +63,6 @@ _None._
 - 1999 #17: **Christmas** — The Posies → [CHRISTmas — JVKE & Forrest Frank](https://music.apple.com/us/album/christmas/1858332952?i=1858333412)
 - 1999 #19: **You're A Mean One Mr. Grinch** — Sixpence None The Richer → [You're a Mean One, Mr. Grinch — Walk Off the Earth](https://music.apple.com/us/album/youre-a-mean-one-mr-grinch/6812896712?i=6812897084)
 - 1999 #22: **The Most Offensive Song Ever** — Kenny McCormic & Mr. Hankey → [The Most Offensive Song Ever Made — The KMX Band](https://music.apple.com/us/album/the-most-offensive-song-ever-made/1709418112?i=1709418120)
-- 2000 #4: **We're A Couple Of Misfits** — Rudolph & The Dentist Elf → [We're a Couple of Misfits — Billie Richards & Paul Soles](https://music.apple.com/us/album/were-a-couple-of-misfits/1440814412?i=1440815052)
 - 2000 #5: **Carol Of The Bells** — Harry Connick Jr → [Carol of the Bells — Handel and Haydn Society & Harry Christophers](https://music.apple.com/us/album/carol-of-the-bells/699532350?i=699535143)
 - 2000 #7: **I Say Mommy Kissing Santa Claus** — Tenchi-Muyo! (Sasami) → [I Saw Mommy Kissing Santa Claus — Twisted Sister](https://music.apple.com/us/album/i-saw-mommy-kissing-santa-claus/1788379503?i=1788379509)
 - 2000 #9: **Santa Baby** — Rev Run & The Christmas All-Stars → [Santa Baby — Alicia Keys](https://music.apple.com/us/album/santa-baby/1651348683?i=1651348688)
