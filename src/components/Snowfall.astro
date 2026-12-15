@@ -1,0 +1,40 @@
+---
+// Falling snow for the whole page. A fixed layer that sits above the section
+// backgrounds and below the content (see .snowfall in styles.scss).
+interface Props {
+  count?: number;
+}
+const { count = 72 } = Astro.props;
+
+// Small seeded random so the build is the same every time.
+let seed = 1225;
+const rand = () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+
+const flakes = Array.from({ length: count }, () => {
+  const depth = rand(); // 0 = far away (small, slow, faint), 1 = close
+  const dur = 26 - depth * 14 + rand() * 4; // seconds to fall the screen
+  return {
+    x: (rand() * 100).toFixed(2),
+    y: (rand() * 100).toFixed(1),
+    size: (3 + depth * 6 + rand() * 1.5).toFixed(1),
+    o: (0.45 + depth * 0.5).toFixed(2),
+    dur: dur.toFixed(1),
+    delay: (-rand() * dur).toFixed(1),
+    sway: (4 + rand() * 4).toFixed(1),
+    drift: ((rand() < 0.5 ? -1 : 1) * (12 + rand() * 28)).toFixed(0),
+  };
+});
+---
+
+<div class="snowfall" aria-hidden="true">
+  {
+    flakes.map((f) => (
+      <i
+        style={`--x:${f.x}%;--y:${f.y}vh;--s:${f.size}px;--o:${f.o};--dur:${f.dur}s;--delay:${f.delay}s;--sway:${f.sway}s;--drift:${f.drift}px`}
+      />
+    ))
+  }
+</div>
