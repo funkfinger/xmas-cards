@@ -61,16 +61,34 @@ const stripExtras = (s = "") =>
 
 const tokens = (s) => new Set(norm(s).split(" ").filter(Boolean));
 
+// Letter-pair similarity: forgives typos ("Elle Fitzgerald", "Ronnettes").
+function bigramSim(x, y) {
+  const pairs = (s) => {
+    const m = new Map();
+    const t = s.replace(/ /g, "");
+    for (let i = 0; i < t.length - 1; i++) m.set(t.slice(i, i + 2), (m.get(t.slice(i, i + 2)) || 0) + 1);
+    return m;
+  };
+  const A = pairs(x), B = pairs(y);
+  let common = 0, total = 0;
+  for (const [k, n] of A) { common += Math.min(n, B.get(k) || 0); total += n; }
+  for (const n of B.values()) total += n;
+  return total ? (2 * common) / total : 0;
+}
+
 function sim(a, b) {
   const x = norm(stripExtras(a)), y = norm(stripExtras(b));
   if (!x || !y) return 0;
   if (x === y) return 1;
   if (x.replace(/ /g, "") === y.replace(/ /g, "")) return 0.98;
-  if ((x.includes(y) || y.includes(x)) && Math.min(x.length, y.length) >= 4) return 0.9;
   const A = tokens(stripExtras(a)), B = tokens(stripExtras(b));
   let common = 0;
   for (const t of A) if (B.has(t)) common++;
-  return (2 * common) / (A.size + B.size);
+  // Every word of the shorter one appears in the longer one ("Dominick the Donkey" / "... Italian Christmas Donkey").
+  const [small, big] = A.size <= B.size ? [A, B] : [B, A];
+  if (small.size >= 2 && [...small].every((t) => big.has(t))) return 0.9;
+  const fuzzy = Math.abs(x.length - y.length) <= 3 ? bigramSim(x, y) : 0;
+  return Math.max((2 * common) / (A.size + B.size), fuzzy >= 0.8 ? fuzzy : 0);
 }
 
 const splitArtists = (s = "") =>
@@ -107,6 +125,8 @@ function score(song, r, swapped = false) {
 
 function classify(best) {
   if (!best) return "not found";
+  // Reading the fields the other way round only counts when both match.
+  if (best.swapped) return best.t >= 0.85 && best.a >= 0.75 ? "found" : "not found";
   if (best.t >= 0.85 && best.a >= 0.75) return "found";
   if (best.t >= 0.6 && best.a >= 0.75) return "check";            // right artist, title differs
   if (best.t >= 0.85 && best.a >= 0.4) return "check";            // right song, artist credit differs
@@ -160,7 +180,9 @@ async function match(song) {
   const consider = (results) => {
     for (const r of results) pool.push(score(song, r), score(song, r, true));
   };
-  const best = () => pool.reduce((b, c) => (!b || c.total > b.total ? c : b), null);
+  const rank = { found: 3, check: 2, "other artist": 1, "not found": 0 };
+  const better = (c, b) => !b || rank[classify(c)] > rank[classify(b)] || (rank[classify(c)] === rank[classify(b)] && c.total > b.total);
+  const best = () => pool.reduce((b, c) => (better(c, b) ? c : b), null);
   const good = () => classify(best()) === "found";
 
   consider(await search(`${queryText(song.songTitle)} ${queryText(firstArtist(song.songArtist))}`, 15));
