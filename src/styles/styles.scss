@@ -2,9 +2,9 @@
 $pine: #0d3b2c;
 $pine-deep: #082a1f;
 $wire: #04170f;
-$cream: #fff5e4;
+$cream: #ecdcbf;
 $paper: #ffffff;
-$sand: #ead9bc;
+$sand: #dcc7a2;
 $ink: #24160f;
 $ink-soft: #4a3a30;
 $muted: #6b5a4e;
@@ -232,6 +232,72 @@ a {
     border-radius: 50%;
     background: $cream;
   }
+}
+
+// Falling snow: a fixed layer above the section backgrounds (z-index 1)
+// and below the content, which is lifted to z-index 2. The sections
+// themselves must not start a stacking context (no z-index, transform,
+// opacity or filter on .hero, main, .footer) or the snow would cover them.
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  i {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    opacity: var(--o);
+    background: radial-gradient(circle at 40% 35%, #fff 0 45%, rgba(#fff, 0.85) 70%, rgba(#fff, 0) 100%);
+    // A faint pine halo so flakes still read on the cream sections.
+    box-shadow: 0 0 0 0.5px rgba($pine, 0.1), 0 1px 4px rgba($pine, 0.22);
+    translate: 0 -12px;
+    animation:
+      snow-fall var(--dur) linear var(--delay) infinite,
+      snow-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+    will-change: translate, transform;
+  }
+  @media (max-width: 700px) {
+    i:nth-child(n + 41) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    i {
+      translate: 0 var(--y);
+    }
+  }
+}
+
+@keyframes snow-fall {
+  from {
+    translate: 0 -12px;
+  }
+  to {
+    translate: 0 calc(100vh + 12px);
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(calc(var(--drift) * -0.5));
+  }
+  to {
+    transform: translateX(calc(var(--drift) * 0.5));
+  }
+}
+
+.hero__inner,
+.lights,
+.this-year,
+.vault,
+.footer__inner {
+  position: relative;
+  z-index: 2;
 }
 
 .lights {

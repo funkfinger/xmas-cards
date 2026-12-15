@@ -1,6 +1,6 @@
 ---
 import Lights from '../components/Lights.astro';
-import Snow from '../components/Snow.astro';
+import Snowfall from '../components/Snowfall.astro';
 import AlbumGallery from '../components/AlbumGallery';
 import '../styles/styles.scss';
 
@@ -35,8 +35,8 @@ const playCurrent = streamLinksOf(current)[0];
     <title>Carrie, Jay & Wilson's MERRY MERRY XMAS</title>
   </head>
   <body>
+    <Snowfall />
     <header class="hero">
-      <Snow />
       <Lights />
       <div class="hero__inner wrap">
         <div class="hero__copy">
