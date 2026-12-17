@@ -557,6 +557,29 @@ a {
     flex-direction: column;
     gap: 24px;
   }
+  // Narrow screens: one column, with the cover between the headline and the
+  // lede/buttons. The copy block dissolves so its children and the cover can
+  // be ordered together.
+  @media (max-width: 999.98px) {
+    &__inner {
+      flex-direction: column;
+      flex-wrap: nowrap; // a wrapping column sizes to its content, not the screen
+      align-items: stretch;
+      gap: 24px;
+    }
+    &__copy {
+      display: contents;
+    }
+    &__lede,
+    .btn-row,
+    .every-year {
+      order: 1;
+    }
+    &__art {
+      padding-top: 64px;
+      padding-bottom: 20px;
+    }
+  }
   &__from {
     font-size: 34px;
     transform: rotate(-2deg);
