@@ -53,5 +53,8 @@ export const streamLinksOf = (album: AlbumData): StreamLink[] =>
     { label: "Amazon Music", href: album.onAmazon },
   ].filter((l): l is StreamLink => Boolean(l.href));
 
-export const ALL_YEARS_PLAYLIST =
-  "https://open.spotify.com/playlist/7gHCWiuQwjU8dgDA6tIQby";
+/** The combined playlist of every year's card, one per service. */
+export const ALL_YEARS_PLAYLISTS: StreamLink[] = [
+  { label: "Apple Music", href: "https://music.apple.com/us/playlist/over-20-years-of-christmas/pl.u-Y58MfzaEy" },
+  { label: "Spotify", href: "https://open.spotify.com/playlist/7gHCWiuQwjU8dgDA6tIQby" },
+];

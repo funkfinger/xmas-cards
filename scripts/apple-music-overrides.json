@@ -1,0 +1,13 @@
+{
+  "_comment": "Hand-checked verdicts for scripts/apple-music-check.mjs. Keys are \"year#track\". \"confirm\": the match is right. \"reject\": the match is wrong, leave the song out. A number: use that Apple Music song id instead.",
+  "1998#8": "confirm",
+  "2000#4": "confirm",
+  "2001#9": "confirm",
+  "2001#16": "confirm",
+  "2002#12": "confirm",
+  "2003#15": "confirm",
+  "2004#24": "confirm",
+  "2006#10": "confirm",
+  "2009#4": "confirm",
+  "2011#9": "reject"
+}

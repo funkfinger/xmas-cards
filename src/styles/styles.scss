@@ -129,6 +129,35 @@ a {
   gap: 14px;
 }
 
+// "Every year" playlists under the hero buttons.
+.every-year {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  &__label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: $mint;
+  }
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    .btn {
+      min-height: 44px;
+      padding: 0 20px;
+      font-size: 15px;
+    }
+    @media (max-width: 600px) {
+      .btn {
+        flex: 1 1 140px;
+      }
+    }
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

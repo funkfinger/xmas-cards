@@ -5,11 +5,12 @@ Checked 2026-12-15 against Apple's public search API. 703 tracks on the site.
 | Status | Tracks | Meaning |
 | --- | --- | --- |
 | found | 542 | Title and artist match |
-| check | 9 | Probably right, but the title or artist credit differs: worth a glance |
-| other artist | 125 | Only someone else's recording of the song is there (left out of the playlist) |
-| not found | 27 | Nothing close |
+| confirmed | 9 | Checked by hand (scripts/apple-music-overrides.json) |
+| check | 0 | Probably right, but the title or artist credit differs: worth a glance |
+| other artist | 124 | Only someone else's recording of the song is there (left out of the playlist) |
+| not found | 28 | Nothing close |
 
-The playlist files hold 546 songs ("found" plus "check", duplicates removed), oldest year first.
+The playlist files hold 546 songs ("found", "confirmed" and "check", duplicates removed), oldest year first.
 
 ## By year
 
@@ -17,7 +18,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 | --- | --- | --- | --- |
 | 1998 | 22 | 16 | 73% |
 | 1999 | 22 | 15 | 68% |
-| 2000 | 20 | 12 | 60% |
+| 2000 | 20 | 13 | 65% |
 | 2001 | 22 | 16 | 73% |
 | 2002 | 22 | 17 | 77% |
 | 2003 | 24 | 17 | 71% |
@@ -28,7 +29,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 | 2008 | 25 | 16 | 64% |
 | 2009 | 24 | 19 | 79% |
 | 2010 | 26 | 18 | 69% |
-| 2011 | 25 | 14 | 56% |
+| 2011 | 25 | 13 | 52% |
 | 2012 | 24 | 16 | 67% |
 | 2013 | 24 | 18 | 75% |
 | 2014 | 24 | 21 | 88% |
@@ -45,19 +46,11 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 | 2025 | 25 | 25 | 100% |
 | 2026 | 26 | 23 | 88% |
 
-## Check these (9)
+## Check these (0)
 
-- 1998 #8: **Here Comes Santa Claus** — Elvis → [Here Comes Santa Claus (Right Down Santa Claus Lane) — Elvis Presley](https://music.apple.com/us/album/here-comes-santa-claus-right-down-santa-claus-lane/563624878?i=563625354)
-- 2001 #9: **Christmas At K-Mart** — Root Boy Slim → [Xmas At K-Mart — Root Boy Slim & The Sex Change Band](https://music.apple.com/us/album/xmas-at-k-mart/348765011?i=348765017)
-- 2001 #16: **I Want A Hippo For Christmas** — Gayla Peevey → [I Want a Hippopotamus for Christmas (Hippo the Hero) — Gayla Peevey](https://music.apple.com/us/album/i-want-a-hippopotamus-for-christmas-hippo-the-hero/347348958?i=347348961)
-- 2002 #12: **God Rest Ye Merry Gentelman** — Barenaked Ladies & Sarah McLachlan → [God Rest Ye Merry Gentlemen / We Three Kings (feat. Sarah McLachlan) — Barenaked Ladies](https://music.apple.com/us/album/god-rest-ye-merry-gentlemen-we-three-kings-feat-sarah/1440763163?i=1440764068)
-- 2003 #15: **What I Want For Christmas** — Macy Gray → [All I Want for Christmas — Macy Gray](https://music.apple.com/us/album/all-i-want-for-christmas/1062025114?i=1062025647)
-- 2004 #24: **Little Toy Trains** — Roger Miller → [Old Toy Trains (Single Version) — Roger Miller](https://music.apple.com/us/album/old-toy-trains-single-version/1434907574?i=1434907899)
-- 2006 #10: **Christmas Reindeer** — The Knife → [Reindeer — The Knife](https://music.apple.com/us/album/reindeer/94467122?i=94466894)
-- 2009 #4: **My Christmas Bells** — Hard Call Christmas → [My Christmas Bells (Vocals) — Hard Call Xmas](https://music.apple.com/us/album/my-christmas-bells-vocals/1107646856?i=1107647044)
-- 2011 #9: **Wishes** — The Bird And The Bee → [Wishes — Sizzle Bird](https://music.apple.com/us/album/wishes/1868536992?i=1868537060)
+_None._
 
-## Only another artist's version (125)
+## Only another artist's version (124)
 
 - 1998 #1: **Heat Miser** — Heat Miser (from The Year Without Santa Claus) → [Heat Miser (feat. Alexis J. Leon & Njaski) — The Velvet Tomato Experiment](https://music.apple.com/us/album/heat-miser-feat-alexis-j-leon-njaski/1711235603?i=1711235606)
 - 1998 #4: **Daddy's Drinking Up Our Christmas** — Commander Cody → [Daddy's Drinking Up Our Christmas — John Guliak](https://music.apple.com/us/album/daddys-drinking-up-our-christmas/99907181?i=99904984)
@@ -70,7 +63,6 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 - 1999 #17: **Christmas** — The Posies → [CHRISTmas — JVKE & Forrest Frank](https://music.apple.com/us/album/christmas/1858332952?i=1858333412)
 - 1999 #19: **You're A Mean One Mr. Grinch** — Sixpence None The Richer → [You're a Mean One, Mr. Grinch — Walk Off the Earth](https://music.apple.com/us/album/youre-a-mean-one-mr-grinch/6812896712?i=6812897084)
 - 1999 #22: **The Most Offensive Song Ever** — Kenny McCormic & Mr. Hankey → [The Most Offensive Song Ever Made — The KMX Band](https://music.apple.com/us/album/the-most-offensive-song-ever-made/1709418112?i=1709418120)
-- 2000 #4: **We're A Couple Of Misfits** — Rudolph & The Dentist Elf → [We're a Couple of Misfits — Billie Richards & Paul Soles](https://music.apple.com/us/album/were-a-couple-of-misfits/1440814412?i=1440815052)
 - 2000 #5: **Carol Of The Bells** — Harry Connick Jr → [Carol of the Bells — Handel and Haydn Society & Harry Christophers](https://music.apple.com/us/album/carol-of-the-bells/699532350?i=699535143)
 - 2000 #7: **I Say Mommy Kissing Santa Claus** — Tenchi-Muyo! (Sasami) → [I Saw Mommy Kissing Santa Claus — Twisted Sister](https://music.apple.com/us/album/i-saw-mommy-kissing-santa-claus/1788379503?i=1788379509)
 - 2000 #9: **Santa Baby** — Rev Run & The Christmas All-Stars → [Santa Baby — Alicia Keys](https://music.apple.com/us/album/santa-baby/1651348683?i=1651348688)
@@ -185,7 +177,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 - 2026 #15: **True Meaning of the Season** — Jazz Emu → [True Meaning of the Season (Generosity and Goodwill) — CozyCoffeeLofi](https://music.apple.com/us/album/true-meaning-of-the-season-generosity-and-goodwill/1860225042?i=1860225880)
 - 2026 #17: **The Christmas Song** — The Milk Carton Kids → [The Christmas Song (Merry Christmas to You) — Nat "King" Cole](https://music.apple.com/us/album/the-christmas-song-merry-christmas-to-you/1435551048?i=1435551062)
 
-## Not found (27)
+## Not found (28)
 
 - 1998 #14: **Merry Xmess** — Sun 60
 - 1999 #1: **Xmas On A Boat** — Coin
@@ -206,6 +198,7 @@ The playlist files hold 546 songs ("found" plus "check", duplicates removed), ol
 - 2009 #10: **Santa's Goin' To Kokomo** — Mike Love
 - 2009 #12: **Jew 4 Xmas** — Coconut & the Duke
 - 2009 #23: **Boogaloo Santa Claus** — J.D. McDonald
+- 2011 #9: **Wishes** — The Bird And The Bee
 - 2011 #14: **Mean Old Jews Who Crucify My Lord** — Sister Albertha Harris Lewis
 - 2012 #1: **Happy Fucking Holidays [Explicit]** — Starfucker
 - 2012 #23: **My Baby Fell For Ol' St. Nick - Dada** — Dada

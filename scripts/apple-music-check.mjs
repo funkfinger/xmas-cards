@@ -18,6 +18,8 @@
 //                     (for TuneMyMusic / Soundiiz / SongShift imports)
 //   playlist.txt      "Artist - Title" lines, same order
 //   catalog-ids.json  Apple Music catalog song ids, for the MusicKit API
+//
+// Hand-checked verdicts live in scripts/apple-music-overrides.json.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -37,6 +39,8 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
 
 const albums = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/albums.json"), "utf8"));
+const OVERRIDES_FILE = path.join(ROOT, "scripts", "apple-music-overrides.json");
+const overrides = fs.existsSync(OVERRIDES_FILE) ? JSON.parse(fs.readFileSync(OVERRIDES_FILE, "utf8")) : {};
 const cache = !FRESH && fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")) : {};
 const saveCache = () => fs.writeFileSync(CACHE_FILE, JSON.stringify(cache));
 
@@ -172,6 +176,21 @@ async function search(term, limit) {
   throw new Error(`Gave up on "${term}"`);
 }
 
+async function lookup(id) {
+  const key = `id|${id}`;
+  if (cache[key]) return cache[key];
+  const wait = lastCall + GAP_MS - Date.now();
+  if (wait > 0) await sleep(wait);
+  lastCall = Date.now();
+  const data = await (await fetch(`https://itunes.apple.com/lookup?id=${id}&country=${COUNTRY}`)).json();
+  cache[key] = (data.results || []).filter((r) => r.kind === "song").map((r) => ({
+    trackId: r.trackId, trackName: r.trackName, artistName: r.artistName, collectionName: r.collectionName,
+    trackTimeMillis: r.trackTimeMillis, trackViewUrl: r.trackViewUrl?.replace(/[?&]uo=\d+/, ""),
+  }));
+  saveCache();
+  return cache[key];
+}
+
 const queryText = (s) => norm(stripExtras(s)).split(" ").slice(0, 8).join(" ");
 const firstArtist = (s) => splitArtists(s)[0] || s;
 
@@ -214,7 +233,14 @@ for (const album of ordered) {
       m = await match(song);
       seen.set(key, m);
     }
-    const status = classify(m);
+    let status = classify(m);
+    const verdict = overrides[`${album.yearId}#${n + 1}`];
+    if (verdict === "confirm" && m) status = "confirmed";
+    else if (verdict === "reject") status = "not found";
+    else if (typeof verdict === "number") {
+      const [r] = await lookup(verdict);
+      if (r) { m = { r, t: 1, a: 1, swapped: false }; status = "confirmed"; }
+    }
     rows.push({ year: album.yearId, n: n + 1, song, m, status });
     process.stdout.write(`${process.stdout.isTTY ? "\r" : "\n"}[${i}/${total}] ${album.yearId} ${status.padEnd(12)} ${song.songTitle.slice(0, 40).padEnd(40)}`);
   }
@@ -251,7 +277,7 @@ fs.writeFileSync(
 const picks = [];
 const picked = new Set();
 for (const row of rows) {
-  if (row.status !== "found" && row.status !== "check") continue;
+  if (!["found", "confirmed", "check"].includes(row.status)) continue;
   if (picked.has(row.m.r.trackId)) continue;
   picked.add(row.m.r.trackId);
   picks.push(row);
@@ -270,7 +296,7 @@ fs.writeFileSync(
 const count = (s) => rows.filter((r) => r.status === s).length;
 const byYear = ordered.map((a) => {
   const ys = rows.filter((r) => r.year === a.yearId);
-  const ok = ys.filter((r) => r.status === "found" || r.status === "check").length;
+  const ok = ys.filter((r) => ["found", "confirmed", "check"].includes(r.status)).length;
   return `| ${a.yearId} | ${ys.length} | ${ok} | ${ys.length ? Math.round((ok / ys.length) * 100) : 0}% |`;
 });
 const listOf = (s, withMatch) =>
@@ -288,11 +314,12 @@ Checked ${new Date().toISOString().slice(0, 10)} against Apple's public search A
 | Status | Tracks | Meaning |
 | --- | --- | --- |
 | found | ${count("found")} | Title and artist match |
+| confirmed | ${count("confirmed")} | Checked by hand (scripts/apple-music-overrides.json) |
 | check | ${count("check")} | Probably right, but the title or artist credit differs: worth a glance |
 | other artist | ${count("other artist")} | Only someone else's recording of the song is there (left out of the playlist) |
 | not found | ${count("not found")} | Nothing close |
 
-The playlist files hold ${picks.length} songs ("found" plus "check", duplicates removed), oldest year first.
+The playlist files hold ${picks.length} songs ("found", "confirmed" and "check", duplicates removed), oldest year first.
 
 ## By year
 
@@ -314,5 +341,5 @@ ${listOf("not found", false).join("\n") || "_None._"}
 `,
 );
 
-console.log(`found ${count("found")}, check ${count("check")}, other artist ${count("other artist")}, not found ${count("not found")}`);
+console.log(`found ${count("found")}, confirmed ${count("confirmed")}, check ${count("check")}, other artist ${count("other artist")}, not found ${count("not found")}`);
 console.log(`playlist: ${picks.length} songs -> apple-music/`);
